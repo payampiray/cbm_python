@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from typing import Any, Dict, List
+from typing import Optional #added
 import numpy as np
+
 
 @dataclass
 class IndividualPosterior:
@@ -8,6 +10,13 @@ class IndividualPosterior:
     parameters: List[np.ndarray]
     hessian_inv_diag: List[np.ndarray]
     log_det_hessian: np.ndarray
+    hessian_inv: Optional[List[np.ndarray]] = None  # added full covariance matrix
+    # E step outcome per model and person (None for the initial individual fits):
+    # flag: optimizer flag (1, 0.5 or 0). fallback: 0 = refit used as is,
+    # 1 = failed refit replaced by the better of the failed refit and the
+    # previous estimate (HBIConfig.estep_keep_previous), 2 = reset to the group mean.
+    flag: Optional[np.ndarray] = None
+    fallback: Optional[np.ndarray] = None
 
 @dataclass
 class ProgressChange:
